@@ -50,6 +50,7 @@ defaults:
       type: posts
     values:
       layout: post
+      flame_footer: true
   - scope:
       path: ""
     values:
