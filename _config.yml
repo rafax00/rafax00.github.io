@@ -1,0 +1,66 @@
+# ----------------------------------------------------------------------------
+#  RafaX site configuration
+#  After you edit this file, GitHub Pages rebuilds the site automatically.
+# ----------------------------------------------------------------------------
+
+title: RafaX
+tagline: Security research blog
+description: >-
+  Security research and writeups by RafaX, a full-time bug bounty hunter
+  and part of BT6.
+author: RafaX
+lang: en
+
+# With a custom domain, set url to it and leave baseurl empty.
+# For https://YOUR-USER.github.io/REPO-NAME, set baseurl: /REPO-NAME
+url: "https://rafaxlabs.com"
+baseurl: ""
+
+# Profiles shown in the footer and on the "About" page. Delete the ones you don't use.
+social:
+  github: rafax00
+  x: rafabyte_
+  hackerone: corrupted_bytes
+  linkedin: rafael-da-costa-santos-9685a5172
+
+# ----------------------------------------------------------------------------
+#  You usually don't need to change anything below this line
+# ----------------------------------------------------------------------------
+
+permalink: /articles/:title/
+timezone: America/Sao_Paulo
+
+markdown: kramdown
+highlighter: rouge
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+  auto_ids: true
+  hard_wrap: false
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+feed:
+  path: feed.xml
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+  - scope:
+      path: ""
+    values:
+      layout: page
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - .bundle
+  - node_modules

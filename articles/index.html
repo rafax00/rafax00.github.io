@@ -1,0 +1,14 @@
+---
+layout: page
+title: Articles
+description: Writeups, research notes and everything worth writing down.
+permalink: /articles/
+---
+{% assign by_year = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+{% for year in by_year %}
+<h2 class="archive-year">{{ year.name }}</h2>
+{% include post-list.html posts=year.items %}
+{% endfor %}
+{% if site.posts.size == 0 %}
+<p class="empty">No articles yet.</p>
+{% endif %}

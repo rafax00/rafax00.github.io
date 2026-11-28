@@ -1,0 +1,11 @@
+---
+title: Page not found
+permalink: /404.html
+layout: page
+---
+<div class="notfound">
+<pre aria-hidden="true">$ curl -I {{ site.url }}{{ page.url }}
+HTTP/2 404
+x-rafax: nothing here, not even with fuzzing</pre>
+<p>This page doesn't exist or has moved. Go back to the <a href="{{ '/' | relative_url }}">home page</a> or browse the <a href="{{ '/articles/' | relative_url }}">list of articles</a>.</p>
+</div>

@@ -1,0 +1,15 @@
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <p class="footer-sig">
+      <span class="dim">$</span> whoami<br>
+      <strong>{{ site.author }}</strong> <span class="dim">{{ site.tagline }}</span>
+    </p>
+    <ul class="footer-links">
+      {% if site.social.github %}<li><a href="https://github.com/{{ site.social.github }}">github</a></li>{% endif %}
+      {% if site.social.x %}<li><a href="https://x.com/{{ site.social.x }}">x</a></li>{% endif %}
+      {% if site.social.hackerone %}<li><a href="https://hackerone.com/{{ site.social.hackerone }}">hackerone</a></li>{% endif %}
+      {% if site.social.linkedin %}<li><a href="https://www.linkedin.com/in/{{ site.social.linkedin }}/">linkedin</a></li>{% endif %}
+      <li><a href="{{ '/feed.xml' | relative_url }}">rss</a></li>
+    </ul>
+  </div>
+</footer>

@@ -1,0 +1,33 @@
+---
+layout: default
+---
+{% assign words = content | number_of_words %}
+{% assign minutes = words | divided_by: 200 | plus: 1 %}
+<article class="wrap article" itemscope itemtype="https://schema.org/BlogPosting">
+  <header class="article-head">
+    <a class="back" href="{{ '/articles/' | relative_url }}">cd ../articles</a>
+    <h1 class="article-title" itemprop="headline">{{ page.title }}</h1>
+    {% if page.description %}<p class="article-lede">{{ page.description }}</p>{% endif %}
+    <p class="article-meta">
+      <time datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">{{ page.date | date: "%b %-d, %Y" }}</time>
+      <span>{{ minutes }} min read</span>
+      {% if page.severity %}<span class="sev sev-{{ page.severity | downcase }}">{{ page.severity }}</span>{% endif %}
+      {% for tag in page.tags %}<span class="tag">#{{ tag }}</span>{% endfor %}
+    </p>
+  </header>
+
+  {% if page.image %}<img class="article-cover" src="{{ page.image | relative_url }}" alt="" itemprop="image">{% endif %}
+
+  <div class="prose" itemprop="articleBody">
+    {{ content }}
+  </div>
+
+  <nav class="article-nav" aria-label="More articles">
+    {% if page.previous %}
+      <a class="prev" href="{{ page.previous.url | relative_url }}"><span class="dim">previous</span>{{ page.previous.title }}</a>
+    {% else %}<span></span>{% endif %}
+    {% if page.next %}
+      <a class="next" href="{{ page.next.url | relative_url }}"><span class="dim">next</span>{{ page.next.title }}</a>
+    {% endif %}
+  </nav>
+</article>

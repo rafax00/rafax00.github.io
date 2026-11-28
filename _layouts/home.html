@@ -1,0 +1,28 @@
+---
+layout: default
+flames: true
+---
+<section class="hero" aria-labelledby="hero-title">
+  <canvas class="flame-canvas" aria-hidden="true"></canvas>
+  <div class="wrap hero-inner">
+    <h1 id="hero-title" class="hero-title">{{ site.title }}</h1>
+    <p class="hero-tagline">{{ site.tagline }}</p>
+  </div>
+</section>
+
+<div class="wrap home-body">
+  {{ content }}
+
+  <section class="home-section" aria-labelledby="recent">
+    <div class="section-head">
+      <h2 id="recent">Recent articles</h2>
+      <a class="more" href="{{ '/articles/' | relative_url }}">View all</a>
+    </div>
+    {% assign recent = site.posts | slice: 0, 6 %}
+    {% if recent.size > 0 %}
+      {% include post-list.html posts=recent %}
+    {% else %}
+      <p class="empty">No articles yet. Create a file in <code>_posts/</code> to get started.</p>
+    {% endif %}
+  </section>
+</div>

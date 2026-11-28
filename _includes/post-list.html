@@ -1,0 +1,22 @@
+{% comment %} Usage: {% include post-list.html posts=site.posts %} {% endcomment %}
+<ol class="post-list">
+  {% for post in include.posts %}
+  {% assign words = post.content | number_of_words %}
+  {% assign minutes = words | divided_by: 200 | plus: 1 %}
+  <li class="post-item">
+    <time class="post-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+    <div class="post-body">
+      <h3 class="post-title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+      {% if post.description %}
+        <p class="post-excerpt">{{ post.description }}</p>
+      {% else %}
+        <p class="post-excerpt">{{ post.excerpt | strip_html | truncatewords: 32 }}</p>
+      {% endif %}
+      <p class="post-meta">
+        <span>{{ minutes }} min read</span>
+        {% for tag in post.tags %}<span class="tag">#{{ tag }}</span>{% endfor %}
+      </p>
+    </div>
+  </li>
+  {% endfor %}
+</ol>
