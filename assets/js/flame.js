@@ -9,14 +9,22 @@
     - the cursor is a torch: flames start wherever the mouse passes
     - moving the mouse sideways creates wind and the flames lean
     - click (or tap) releases a burst of sparks
+
+  Every .flame-canvas on the page gets its own fire. Add data-size="small"
+  for smaller characters (used by the band above the footer).
 */
 (function () {
   "use strict";
 
-  var canvas = document.querySelector(".flame-canvas");
-  if (!canvas || !canvas.getContext) return;
-  var hero = canvas.closest(".hero") || canvas.parentElement;
+  var canvases = document.querySelectorAll(".flame-canvas");
+  Array.prototype.forEach.call(canvases, function (canvas) {
+    if (canvas.getContext) createFire(canvas);
+  });
+
+  function createFire(canvas) {
+  var hero = canvas.closest(".hero, .flame-band") || canvas.parentElement;
   var ctx = canvas.getContext("2d", { alpha: true });
+  var small = canvas.getAttribute("data-size") === "small";
 
   var CHARS = " .,:;-~=+*x%#@";
   var SPARK_CHARS = ["'", ".", "*", "+", "x"];
@@ -52,7 +60,7 @@
     canvas.height = Math.round(cssH * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    fontPx = cssW < 640 ? 11 : 13;
+    fontPx = small ? (cssW < 640 ? 9 : 10) : (cssW < 640 ? 11 : 13);
     ctx.font = "500 " + fontPx + "px 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace";
     ctx.textBaseline = "top";
     cw = ctx.measureText("M").width || fontPx * 0.6;
@@ -294,4 +302,5 @@
     document.fonts.ready.then(function () { resize(); render(); });
   }
   init();
+  }
 })();

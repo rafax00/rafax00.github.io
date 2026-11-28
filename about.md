@@ -1,6 +1,7 @@
 ---
 title: About
 permalink: /about/
+flame_footer: true
 ---
 
 I'm **Rafael Da Costa Santos**, aka **RafaX** ([corrupted_bytes](https://hackerone.com/corrupted_bytes) on HackerOne), a security researcher, full-time bug bounty hunter and part of **BT6**.

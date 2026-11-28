@@ -3,6 +3,7 @@ layout: page
 title: Articles
 description: Writeups, research notes and everything worth writing down.
 permalink: /articles/
+flame_footer: true
 ---
 {% assign by_year = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
 {% for year in by_year %}

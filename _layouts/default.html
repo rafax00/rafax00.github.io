@@ -9,8 +9,11 @@
   <main id="content">
     {{ content }}
   </main>
+  {% if page.flame_footer %}
+  <div class="flame-band" aria-hidden="true"><canvas class="flame-canvas" data-size="small"></canvas></div>
+  {% endif %}
   {% include footer.html %}
   <script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>
-  {% if page.flames or layout.flames %}<script src="{{ '/assets/js/flame.js' | relative_url }}" defer></script>{% endif %}
+  {% if page.flames or layout.flames or page.flame_footer %}<script src="{{ '/assets/js/flame.js' | relative_url }}" defer></script>{% endif %}
 </body>
 </html>

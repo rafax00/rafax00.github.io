@@ -156,6 +156,19 @@ img { max-width: 100%; height: auto; }
   -webkit-user-select: none;
 }
 .flame-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* smaller fire band above the footer (articles and about pages) */
+.flame-band {
+  position: relative;
+  height: clamp(150px, 24vh, 230px);
+  margin-top: clamp(40px, 6vw, 72px);
+  overflow: hidden;
+  cursor: crosshair;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.flame-band + .site-footer { margin-top: 0; border-top-color: var(--accent); }
 .hero-inner { position: relative; z-index: 1; padding-top: clamp(40px, 9vh, 96px); pointer-events: none; }
 .hero-title {
   margin: 0;
